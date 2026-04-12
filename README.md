@@ -61,6 +61,12 @@ mvn package
 java -jar target/grocerygame-1.0-SNAPSHOT.jar
 ```
 
+**Generate Javadocs:**
+```bash
+mvn javadoc:javadoc
+```
+Open the generated docs at `target/reports/apidocs/index.html`
+
 ---
 
 ## Testing

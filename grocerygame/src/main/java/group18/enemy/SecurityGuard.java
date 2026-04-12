@@ -20,33 +20,59 @@ public class SecurityGuard extends Enemy {
         private int moveCooldown;
         private int frame;
 
-        /** this creates a chase state with a starting frame. */
+        /** this creates a chase state with a starting frame.
+         * @param initialFrame the initial frame of the chase state.
+         */
         public ChaseState(int initialFrame) {
             this.target = null;
             this.moveCooldown = 0;
             this.frame = initialFrame;
         }
 
+        /**
+         * getter for target
+         * @return target
+         */
         public Point getTarget() {
             return target;
         }
 
+        /**
+         * setter for target
+         * @param target new target
+         */
         public void setTarget(Point target) {
             this.target = target;
         }
 
+        /**
+         * getter for move cooldown
+         * @return move cooldown
+         */
         public int getMoveCooldown() {
             return moveCooldown;
         }
 
+        /**
+         * setter for move cooldown
+         * @param moveCooldown new move cooldown
+         */
         public void setMoveCooldown(int moveCooldown) {
             this.moveCooldown = moveCooldown;
         }
 
+        /**
+         * getter for frame
+         * @return frame
+         */
         public int getFrame() {
             return frame;
         }
 
+        /**
+         * setter for frame
+         * @param frame new frame
+         */
         public void setFrame(int frame) {
             this.frame = frame;
         }
@@ -57,7 +83,11 @@ public class SecurityGuard extends Enemy {
     private final int moveDelay;
     private final double moveSpeed;
 
-    /** this constructor places the guard and sets how far it can detect the player. */
+    /** this constructor places the guard and sets how far it can detect the player.
+     * @param x the x-coordinate of the guard
+     * @param y the y-coordinate of the guard
+     * @param detectionRange the range in tiles the guard can detect the player
+     */
     public SecurityGuard(int x, int y, int detectionRange) {
         super(x, y, Enemy_Class.Lethal);
         this.detectionRange = detectionRange;
@@ -66,30 +96,54 @@ public class SecurityGuard extends Enemy {
         this.moveSpeed = DEFAULT_MOVE_SPEED;
     }
 
-    /** this returns the hitbox size used for the guard. */
+    /** this returns the hitbox size used for the guard.
+     * @return the hitbox size
+     */
     public int getEnemySize() {
         return enemySize;
     }
 
-    /** this builds a new chase state object for this guard. */
+    /** this builds a new chase state object for this guard.
+     * @param initialFrame the initial frame of the chase state
+     * @return a new chase state object
+     */
     public ChaseState createChaseState(int initialFrame) {
         return new ChaseState(initialFrame);
     }
 
-    /** this resets the given chase state to specific values. */
+    /** this resets the given chase state to specific values.
+     * @param state the chase state to reset
+     * @param target the new target
+     * @param cooldown the new cooldown
+     * @param frame the new frame
+     */
     public void resetChaseState(ChaseState state, Point target, int cooldown, int frame) {
         state.setTarget(target);
         state.setMoveCooldown(cooldown);
         state.setFrame(frame);
     }
 
-    /** this marks the guard as actively chasing the player. */
+    /** this marks the guard as actively chasing the player.
+     * @param player the player to chase
+     */
     public void chasePlayer(Player player) {
         this.currentAction = Enemy_Action.Chase;
     }
 
+    /**
+     * Immutable set of animation frame indices used to render movement in each direction.
+     * The values correspond to the frame shown when the entity is moving left, down, up, or right.
+     */
     public static class FrameSet{
         private final int left, down, up, right;
+
+        /**
+         * Constructor for FrameSet.
+         * @param left 0-based index of the frame shown when the entity is moving left.
+         * @param down 0-based index of the frame shown when the entity is moving down.
+         * @param up 0-based index of the frame shown when the entity is moving up.
+         * @param right 0-based index of the frame shown when the entity is moving right.
+         */
         public FrameSet(int left, int down, int up, int right) {
             this.left = left;
             this.down = down;
@@ -97,13 +151,37 @@ public class SecurityGuard extends Enemy {
             this.right = right;
         }
 
+        /**
+         * getter for left
+         * @return left
+         */
         public int getLeft() { return left; }
+
+        /**
+         * getter for down
+         * @return down
+         */
         public int getDown() { return down; }
+
+        /**
+         * getter for up
+         * @return up
+         */
         public int getUp() { return up; }
+
+        /**
+         * getter for right
+         * @return right
+         */
         public int getRight() { return right; }
     }
 
-    /** this updates guard movement against the current player state. */
+    /** this updates guard movement against the current player state.
+     * @param map the map to check against
+     * @param player the player to check against
+     * @param chaseState the chase state to update
+     * @param frames the animation frames to use for movement
+     */
     public void update(
             Map_Builder map,
             Player player,
@@ -120,7 +198,13 @@ public class SecurityGuard extends Enemy {
         );
     }
 
-    /** this moves the guard toward the player using pathfinding and movement limits. */
+    /** this moves the guard toward the player using pathfinding and movement limits.
+     * @param map the map to check against
+     * @param playerX the x-coordinate of the player
+     * @param playerY the y-coordinate of the player
+     * @param chaseState the chase state to update
+     * @param frames the animation frames to use for movement
+     */
     public void moveTowardPlayer(
             Map_Builder map,
             int playerX,
@@ -189,7 +273,13 @@ public class SecurityGuard extends Enemy {
             chaseState.setTarget(null);        }
     }
 
-    /** this checks if the guard overlaps the player hitbox. */
+    /** this checks if the guard overlaps the player hitbox.
+     * @param playerX the x-coordinate of the player
+     * @param playerY the y-coordinate of the player
+     * @param playerWidth the width of the player's bounding box
+     * @param playerHeight the height of the player's bounding box
+     * @return true if the player overlaps the guard's hitbox, false otherwise
+     */
     public boolean overlapsPlayer(int playerX, int playerY, int playerWidth, int playerHeight) {
         return playerX < getX() + this.enemySize
                 && playerX + playerWidth > getX()
@@ -197,12 +287,24 @@ public class SecurityGuard extends Enemy {
                 && playerY + playerHeight > getY();
     }
 
-    /** this checks collision with the player entity and hitbox size. */
+    /** this checks collision with the player entity and hitbox size.
+     * @param player the player to check against
+     * @param playerWidth the width of the player's bounding box
+     * @param playerHeight the height of the player's bounding box
+     * @return true if the player overlaps the guard's hitbox, false otherwise
+     */
     public boolean collidesWithPlayer(Player player, int playerWidth, int playerHeight) {
         return overlapsPlayer(player.getX(), player.getY(), playerWidth, playerHeight);
     }
 
-    /** this checks whether a movement rectangle is inside walkable map tiles. */
+    /** this checks whether a movement rectangle is inside walkable map tiles.
+     * @param map the map to check against
+     * @param x the x-coordinate of the top-left corner of the rectangle
+     * @param y the y-coordinate of the top-left corner of the rectangle
+     * @param width the width of the rectangle
+     * @param height the height of the rectangle
+     * @return true if the rectangle is inside walkable map tiles, false otherwise
+     */
     private boolean canMoveTo(Map_Builder map, int x, int y, int width, int height) {
         return !map.isSolid(x, y)
                 && !map.isSolid(x + width - 1, y)
@@ -210,7 +312,11 @@ public class SecurityGuard extends Enemy {
                 && !map.isSolid(x + width - 1, y + height - 1);
     }
 
-    /** this checks whether the guard and player are on the same position. */
+    /**
+     * checks if the guard is at the exact same position as the player.
+     * @param player the player to check against
+     * @return true if the guard is at the player's position, false otherwise
+     */
     public boolean catchesPlayer(Player player) {
         return getX() == player.getX() && getY() == player.getY();
     }

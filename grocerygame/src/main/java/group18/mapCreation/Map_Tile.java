@@ -42,7 +42,7 @@ public class Map_Tile {
 
     /**
      * Assigns types based on characters from Map_Builder
-     * @param c
+     * @param c the character from the map
      */
     Map_Tile(char c) {
         switch (c) {
@@ -126,10 +126,18 @@ public class Map_Tile {
         }
     }
 
+    /**
+     * Checks if the tile is solid
+     * @return true if the tile is solid, false otherwise
+     */
     public boolean isSolid() {
         return type.isSolid();
     }
 
+    /**
+     * returns the tile type
+     * @return the tile type
+     */
     public Tile_Type getTileType() {
         return type;
     }

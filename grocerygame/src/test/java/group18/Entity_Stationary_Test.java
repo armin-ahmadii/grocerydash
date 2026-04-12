@@ -1,6 +1,14 @@
 package group18;
 
+import group18.game.Game;
+import group18.item.Item;
+import group18.item.Item_Bonus;
+import group18.item.Item_Main;
+import group18.item.Item_Penalty;
 import group18.mapCreation.Map_Builder;
+import group18.spawner.Spawn_Bonus;
+import group18.spawner.Spawn_Main;
+import group18.spawner.Spawn_Penalty;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -114,9 +122,6 @@ public class Entity_Stationary_Test {
 
     // Spawn Entity Exceeding Limit
 
-    /**
-     * tests that main items can be spawned up to the main item limit
-     */
     // OLD TEST
 //    @Test
 //    void test_limit_main() {
@@ -136,6 +141,9 @@ public class Entity_Stationary_Test {
 //        assertEquals(Item.main_limit, Main_Items.size());
 //    }
 
+    /**
+     * tests that main items can be spawned up to the main item limit
+     */
     @Test
     void test_limit_main() {
         Game game = null;
@@ -157,9 +165,6 @@ public class Entity_Stationary_Test {
         assertEquals(Item.penalty_limit, Main_Items.size());
     }
 
-    /**
-     * tests that bonus items can be spawned up to the bonus item limit
-     */
     // OLD TEST
 //    @Test
 //    void test_limit_bonus() {
@@ -179,6 +184,9 @@ public class Entity_Stationary_Test {
 //        assertEquals(Item.bonus_limit, Bonus_Items.size());
 //    }
 
+    /**
+     * tests that bonus items can be spawned up to the bonus item limit
+     */
     @Test
     void test_limit_bonus() {
         Game game = null;
@@ -200,9 +208,6 @@ public class Entity_Stationary_Test {
         assertEquals(Item.penalty_limit, Bonus_Items.size());
     }
 
-    /**
-     * tests that penalty items can be spawned up to the penalty item limit
-     */
     // OLD TEST
 //    @Test
 //    void test_limit_penalty() {
@@ -222,6 +227,9 @@ public class Entity_Stationary_Test {
 //        assertEquals(Item.penalty_limit, Penalty_Items.size());
 //    }
 
+    /**
+     * tests that penalty items can be spawned up to the penalty item limit
+     */
     @Test
     void test_limit_penalty() {
         Game game = null;

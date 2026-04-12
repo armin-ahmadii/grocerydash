@@ -6,7 +6,14 @@ import java.util.Set;
 /** this helper converts held keys into player movement and facing direction. */
 public class PlayerMovementHelper {
 
-    /** this calculates x and y movement for the current input state. */
+    /**
+     * Calculates the movement delta for a player based on the keys currently held down.
+     *
+     * @param keysHeld a set of key codes representing the currently held input keys
+     * @param playerSpeed the speed of the player, used to determine the magnitude of the movement delta
+     * @return an array of two integers, where the first element represents the horizontal movement delta (dX),
+     *         and the second element represents the vertical movement delta (dY)
+     */
     public static int[] getMovementDelta(Set<Integer> keysHeld, int playerSpeed) {
         int dX = 0;
         int dY = 0;
@@ -32,7 +39,11 @@ public class PlayerMovementHelper {
         return new int[]{dX, dY};
     }
 
-    /** this returns the sprite frame index that matches the current movement key. */
+    /**
+     * this calculates the direction the player is facing.
+     * @param keysHeld the keys currently held down
+     * @return the direction the player is facing
+     */
     public static int getFrame(Set<Integer> keysHeld) {
         if (keysHeld.contains(KeyEvent.VK_W)) {
             return Player.FRAME_UP;

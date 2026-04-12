@@ -1,5 +1,6 @@
 package group18;
 
+import group18.game.Game_Entity;
 import group18.mapCreation.Map_Builder;
 
 import java.util.Set;
@@ -60,15 +61,25 @@ public class Player extends Game_Entity {
         }
     }
 
+    /**
+     * returns true if player is alive.
+     * @return true if player is alive.
+     */
     public boolean isAlive() {
         return alive;
     }
 
+    /**
+     * sets player to dead.
+     */
     public void setDead() {
         this.alive = false;
     }
 
-    /** returns the current player sprite frame index. */
+    /**
+     * returns the current player sprite frame index.
+     * @return the current player sprite frame index.
+     */
     public int getCurrentFrame() {
         return currentFrame;
     }
@@ -78,6 +89,15 @@ public class Player extends Game_Entity {
         this.currentFrame = frame;
     }
 
+    /**
+     * checks if player can move to a given position.
+     * @param map the map to check for collisions
+     * @param x the x-coordinate to check
+     * @param y the y-coordinate to check
+     * @param width width of the hitbox
+     * @param height height of the hitbox
+     * @return true if player can move to the given position
+     */
     private boolean canMoveTo(Map_Builder map, int x, int y, int width, int height) {
         return !map.isSolid(x+hitboxTolerance, y+hitboxTolerance)
                 && !map.isSolid(x + width - 1-hitboxTolerance, y+hitboxTolerance)

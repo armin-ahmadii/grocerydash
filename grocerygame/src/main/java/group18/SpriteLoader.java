@@ -125,6 +125,11 @@ public class SpriteLoader {
             return null;
         }
     }
+
+    /**
+     * loads the start menu image
+     * @return the start menu image
+     */
     public static Image loadStartMenuImage() {
         try (InputStream stream = SpriteLoader.class.getClassLoader().getResourceAsStream("startMenu.jpg")) {
             return ImageIO.read(stream);

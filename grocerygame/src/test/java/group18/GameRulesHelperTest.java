@@ -1,5 +1,6 @@
 package group18;
 
+import group18.game.GameRulesHelper;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;

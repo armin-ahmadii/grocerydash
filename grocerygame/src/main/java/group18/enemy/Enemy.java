@@ -1,6 +1,6 @@
 package group18.enemy;
 
-import group18.Game_Entity;
+import group18.game.Game_Entity;
 
 /**
  * The Enemy class represents a dynamic entity in the game that inherits
@@ -25,6 +25,10 @@ public class Enemy extends Game_Entity {
         this.currentAction = Enemy_Action.Idle;
     }
 
+    /**
+     * Getter for current action
+     * @return current action
+     */
     public Enemy_Action getCurrentAction() {
         return currentAction;
     }

@@ -1,4 +1,6 @@
-package group18;
+package group18.item;
+
+import group18.game.Game;
 
 import java.util.List;
 

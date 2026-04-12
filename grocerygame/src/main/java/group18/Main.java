@@ -1,7 +1,9 @@
 package group18;
 
+import group18.game.Game;
+
 /**
- * Hello world!
+ * It initializes the game by creating an instance of the Game class.
  */
 public class Main {
     public static void main(String[] args) {

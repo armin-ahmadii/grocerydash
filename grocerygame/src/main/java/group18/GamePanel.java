@@ -1,7 +1,19 @@
 package group18;
 
 import group18.enemy.SecurityGuard;
+import group18.game.Game;
+import group18.game.GameRulesHelper;
+import group18.game.GameStateResetHelper;
+import group18.game.Game_Painting;
+import group18.item.Item;
+import group18.item.Item_Bonus;
+import group18.item.Item_Main;
+import group18.item.Item_Penalty;
 import group18.mapCreation.Map_Builder;
+import group18.spawner.SpawnHelper;
+import group18.spawner.Spawn_Bonus;
+import group18.spawner.Spawn_Main;
+import group18.spawner.Spawn_Penalty;
 
 import javax.swing.*;
 import java.awt.*;
@@ -89,6 +101,9 @@ public class GamePanel extends JPanel {
         startGameLoop();
     }
 
+    /**
+     * Initializes the game dependencies.
+     */
     private void initializeDependencies() {
         this.game = game;
         this.main_spawner = new Spawn_Main(game, map_builder);
@@ -97,6 +112,9 @@ public class GamePanel extends JPanel {
         this.startTime = System.currentTimeMillis();
     }
 
+    /**
+     * Loads all game assets, including images, sounds, and fonts.
+     */
     private void loadAssets() {
         loadPlayerFrames();
         loadSecurityFrames();
@@ -106,17 +124,26 @@ public class GamePanel extends JPanel {
         loadStartMenuImage();
     }
 
+    /**
+     * Initializes the game state and painting system.
+     */
     private void initializePainterAndState() {
         Painter = new Game_Painting(map_builder, playerFrames, securityFrames, bonusSprite, penaltySprite, mainSprite, startMenuImage);
         resetGameState();
     }
 
+    /**
+     * Configures the panel size, background color, and focusability.
+     */
     private void configurePanel() {
         setPreferredSize(new Dimension(PANEL_WIDTH, PANEL_HEIGHT));
         setBackground(Color.BLACK);
         setFocusable(true);
     }
 
+    /**
+     * Sets up input handling for the game panel.
+     */
     private void setupInputHandling() {
         addKeyListener(new KeyAdapter() {
             @Override
@@ -131,6 +158,10 @@ public class GamePanel extends JPanel {
         });
     }
 
+    /**
+     * Handles key presses and updates the game state accordingly.
+     * @param key the key code of the pressed key
+     */
     private void handleKeyPressed(int key) {
         if (handleMenuKey(key)) {
             return;
@@ -147,6 +178,11 @@ public class GamePanel extends JPanel {
         keysHeld.add(key);
     }
 
+    /**
+     * handles the menu key inputs.
+     * @param key the key code of the pressed key
+     * @return true if the key was handled, false otherwise
+     */
     private boolean handleMenuKey(int key) {
         if (!gameStarted && key == KeyEvent.VK_H) {
             Highscores = Score_Tracker.loadScore();
@@ -165,6 +201,11 @@ public class GamePanel extends JPanel {
         return false;
     }
 
+    /**
+     * handles the control key inputs.
+     * @param key the key code of the pressed key
+     * @return true if the key was handled, false otherwise
+     */
     private boolean handleControlKey(int key) {
         if (key == KeyEvent.VK_R) {
             resetGameState();
@@ -183,10 +224,18 @@ public class GamePanel extends JPanel {
         return false;
     }
 
+    /**
+     * Determines if gameplay input is currently allowed, based on the game's state.
+     *
+     * @return true if gameplay input is allowed
+     */
     private boolean isGameplayInputAllowed() {
         return gameStarted && !gamePaused && !gameOver && !gameWon;
     }
 
+    /**
+     * this starts the main game loop.
+     */
     private void startGameLoop() {
         Timer timer = new Timer(GAME_LOOP_DELAY_MS, e -> {
             update();
@@ -252,40 +301,73 @@ public class GamePanel extends JPanel {
 
     }
 
-
+    /**
+     * returns the game state (start state)
+     * @return true if the game is started
+     */
     boolean isGameStarted() {
         return gameStarted;
     }
 
+    /**
+     * returns the game state (Paused State)
+     * @return true if the game is paused
+     */
     boolean isGamePaused() {
         return gamePaused;
     }
 
+    /**
+     * returns the game state (Game Over State)
+     * @return true if the game is over
+     */
     boolean isGameOver() {
         return gameOver;
     }
 
+    /**
+     * returns the game state (Game Won State)
+     * @return true if the game is won
+     */
     boolean isGameWon() {
         return gameWon;
     }
 
+    /**
+     * returns the current score to current time
+     */
     void startGameForTest() {
         gameStarted = true;
         startTime = System.currentTimeMillis();
     }
 
+    /**
+     * resets the game state for testing
+     */
     void resetGameStateForTest() {
         resetGameState();
     }
 
+    /**
+     * sets the game state for testing (Game Won)
+     * @param value true if the game is won
+     */
     void setGameWonForTest(boolean value) {
         gameWon = value;
     }
 
+    /**
+     * sets the game state for testing (Game Over)
+     * @param value true if the game is over
+     */
     void setGameOverForTest(boolean value) {
         gameOver = value;
     }
 
+    /**
+     * sets the game state for testing (Game Paused)
+     * @param value true if the game is paused
+     */
     void setGamePausedForTest(boolean value) {
         gamePaused = value;
     }
@@ -495,6 +577,10 @@ public class GamePanel extends JPanel {
                 Highscores, showHighscores
         );
     }
+
+    /**
+     * this loads the start menu image.
+     */
     private void loadStartMenuImage() {
         startMenuImage = SpriteLoader.loadStartMenuImage();
     }

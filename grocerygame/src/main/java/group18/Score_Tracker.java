@@ -3,13 +3,18 @@ package group18;
 import java.io.*;
 import java.util.*;
 
-/** this utility reads and writes the top scores to a local text file. */
+/**
+ * this class handles saving and loading high scores.
+ */
 public class Score_Tracker{
 
     private static final String FILE = "scores.txt";
     private static final int MAX_SCORES = 5;
 
-    /** this loads saved scores from disk and returns them as a list. */
+    /**
+     * this loads the scores from disk.
+     * @return a list of scores.
+     */
     public static List<Integer> loadScore() {
         List<Integer> scores = new ArrayList<>();
 
@@ -33,7 +38,10 @@ public class Score_Tracker{
         return scores;
     }
 
-    /** this adds a new score, keeps the best scores, and saves them to disk. */
+    /**
+     * this saves the score to disk.
+     * @param newScore the score to save.
+     */
     public static void saveScore(int newScore) {
 
         List<Integer> scores = loadScore();

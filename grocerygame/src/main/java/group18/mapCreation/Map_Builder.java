@@ -8,6 +8,9 @@ import javax.json.JsonArray;
 import javax.json.JsonObject;
 import javax.json.JsonReader;
 
+/**
+ * The Map_Builder class is responsible for creating and managing a 2D map layout using tiles.
+ */
 public class Map_Builder {
 
     private Map_Tile[][] tile_Map;
@@ -53,6 +56,7 @@ public class Map_Builder {
             throw new RuntimeException("Failed to load map from JSON: " + resourcePath, e);
         }
     }
+
     /**
      * This draw method draws the floors and walls.
      * @param g
@@ -78,6 +82,10 @@ public class Map_Builder {
         }
     }
 
+    /**
+     * creates the tile map
+     * @param map the map to be created
+     */
     public void createTileMap(String[] map) {
         for (int i = 0; i < map.length; i++) {
             for (int j = 0; j < map[i].length(); j++) {
@@ -87,6 +95,13 @@ public class Map_Builder {
             }
         }
     }
+
+    /**
+     * Determines whether a tile at the specified pixel coordinates is solid.
+     * @param x the x-coordinate in pixels
+     * @param y the y-coordinate in pixels
+     * @return true if the tile at the given coordinates is solid, false otherwise
+     */
     public boolean isSolid(int x, int y) {
         int col = x / TILE_SIZE;
         int row = y / TILE_SIZE;
@@ -96,6 +111,12 @@ public class Map_Builder {
         return tile_Map[row][col].isSolid();
     }
 
+    /**
+     * Checks if the tile at the specified row and column is solid.
+     * @param row the row index of the tile to check
+     * @param col the column index of the tile to check
+     * @return true if the tile is solid or out of bounds, false otherwise
+     */
     public boolean isSolidTile(int row, int col) {
         if (col < 0 || col >= cols || row < 0 || row >= rows) {
             return true;
@@ -103,6 +124,11 @@ public class Map_Builder {
         return tile_Map[row][col].isSolid();
     }
 
+    /**
+     * finds the tile in the map
+     * @param c the character to find
+     * @return the row and column of the tile
+     */
     public int[] findTile(char c) {
         Map_Tile tile = new Map_Tile(c);
         for (int i = 0; i < tile_Map.length; i++) {
@@ -115,17 +141,34 @@ public class Map_Builder {
         return null;
     }
 
+    /**
+     * Getter for rows
+     * @return rows
+     */
     public int getRows() {
         return rows;
     }
 
+    /**
+     * Getter for columnss
+     * @return cols
+     */
     public int getCols() {
         return cols;
     }
+
+    /**
+     * Getter for tile map
+     * @return tile map
+     */
     public Map_Tile[][] getTileMap() {
         return tile_Map;
     }
 
+    /**
+     * Getter for tile size
+     * @return tile size
+     */
     public int getTileSize() {
         return TILE_SIZE;
     }

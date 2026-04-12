@@ -1,5 +1,6 @@
-package group18;
+package group18.spawner;
 
+import group18.item.Item;
 import group18.mapCreation.Map_Builder;
 
 import java.awt.*;

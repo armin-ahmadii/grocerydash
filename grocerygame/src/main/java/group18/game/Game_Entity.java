@@ -1,4 +1,4 @@
-package group18;
+package group18.game;
 
 /**
  * Abstract master entity class with constructors and getters for standard entity values.

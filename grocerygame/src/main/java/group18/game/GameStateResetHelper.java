@@ -1,14 +1,18 @@
-package group18;
+package group18.game;
 
 import group18.enemy.SecurityGuard;
 import group18.Score_Tracker;
 
 import java.util.List;
 
-/** this helper builds a full default state snapshot used to reset gameplay. */
+/**
+ * Utility class for managing and resetting the game state.
+ */
 public class GameStateResetHelper {
 
-    /** this data object stores all values needed to restore a fresh game state. */
+    /**
+     * Represents the state data required to reset a game to its initial state.
+     */
     public static class ResetStateData {
         public int playerX;
         public int playerY;
@@ -38,7 +42,11 @@ public class GameStateResetHelper {
         public boolean[] itemCollected;
     }
 
-    /** this creates and returns a reset data object with default starting values. */
+    /**
+     * creates a new game state snapshot.
+     * @param FRAME_DOWN the current frame.
+     * @return a new game state snapshot.
+     */
     public static ResetStateData createResetState(int FRAME_DOWN) {
         ResetStateData data = new ResetStateData();
 

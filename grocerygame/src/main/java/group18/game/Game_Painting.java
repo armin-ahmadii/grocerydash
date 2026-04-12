@@ -1,13 +1,19 @@
-package group18;
+package group18.game;
 
+import group18.item.Item_Bonus;
+import group18.item.Item_Main;
+import group18.item.Item_Penalty;
+import group18.Player;
 import group18.enemy.SecurityGuard;
 import group18.mapCreation.Map_Builder;
 
 import java.awt.*;
 import java.util.ArrayList;
-import java.awt.*;
 import java.util.List;
 
+/**
+ * Paints the game to the screen.
+ */
 public class Game_Painting {
 
     private final Map_Builder mapBuilder;
@@ -18,6 +24,16 @@ public class Game_Painting {
     private final Image mainSprite;
     private final Image startMenuImage;
 
+    /**
+     * Constructor for Game_Painting.
+     * @param mapBuilder 2D array of tiles representing the map.
+     * @param playerFrames 2D array of images representing the player's animation.
+     * @param securityFrames frames for security guards.
+     * @param bonusSprite image of bonus sprites.
+     * @param penaltySprite image of penalty sprites.
+     * @param mainSprite image of main sprites.
+     * @param startMenuImage start menu image.
+     */
     public Game_Painting(Map_Builder mapBuilder, Image[] playerFrames, Image[] securityFrames, Image bonusSprite, Image penaltySprite, Image mainSprite, Image startMenuImage) {
         this.mapBuilder = mapBuilder;
         this.playerFrames = playerFrames;
@@ -27,7 +43,26 @@ public class Game_Painting {
         this.penaltySprite = penaltySprite;
         this.startMenuImage = startMenuImage;
     }
-
+    /**
+     * this draws the current game screen.
+     * @param g graphics object used for drawing
+     * @param gameStarted whether the game has started
+     * @param gameOver whether the game is over
+     * @param gameWon whether the game is won
+     * @param gamePaused whether the game is paused
+     * @param score current score
+     * @param startTime game start time
+     * @param endTime game end time
+     * @param player player object
+     * @param playerSize player hitbox size
+     * @param securityGuard security guard enemy
+     * @param chaseState security guard chase state
+     * @param mainItems list of main items
+     * @param bonusItems list of bonus items
+     * @param penaltyItems list of penalty items
+     * @param Highscores list of high scores
+     * @param showHighscores whether highscores should be shown
+     */
     public void Paint(
             Graphics g,
             boolean gameStarted,
@@ -68,6 +103,10 @@ public class Game_Painting {
         Paint_Notification(g, mainItems);
     }
 
+    /**
+     * Draws the start menu
+     * @param g graphics object used for drawing
+     */
     private void Paint_Start(Graphics g) {
         int panelWidth = g.getClipBounds().width;
         int panelHeight = g.getClipBounds().height;
@@ -116,6 +155,10 @@ public class Game_Painting {
 
     }
 
+    /**
+     * Draws the HUD
+     * @param g graphics object used for drawing
+     */
     private void Paint_HUD(Graphics g) {
         int width = g.getClipBounds().width;
 
@@ -139,22 +182,24 @@ public class Game_Painting {
         g.drawString(title, (width - textWidth) / 2, 35);
     }
 
-    private void Paint_Stats(Graphics g, int x, int y, String label, String value) {
-        g.setColor(Color.LIGHT_GRAY);
-        g.fillRect(x, y, 120, 30);
-        g.drawRect(x, y, 120, 30);
-
-        g.setColor(Color.RED);
-        g.drawString(label, x + 10, y + 11);
-        g.drawString(value, x + 10, y + 24);
-    }
-
+    /**
+     * Draws the start stats
+     * @param g graphics object used for drawing
+     * @param score current score
+     * @param elapsedSeconds elapsed time in seconds
+     */
     private void Start_Stats(Graphics g, int score, long elapsedSeconds) {
         int width = g.getClipBounds().width;
         drawStatBox(g, 20, 10, "SCORE", String.valueOf(score));
         drawStatBox(g, width - 160, 10, "TIME", elapsedSeconds + "s");
     }
 
+    /**
+     * Renders the enemy character on the screen based on its current chase state.
+     * @param g the Graphics object used for rendering
+     * @param securityGuard the SecurityGuard object representing the enemy to be painted
+     * @param chaseState the current chase state of the SecurityGuard, which determines the animation frame to display
+     */
     private void Paint_Enemy(Graphics g, SecurityGuard securityGuard, SecurityGuard.ChaseState chaseState) {
         if (securityFrames != null && securityFrames.length > 0) {
             g.drawImage(
@@ -172,6 +217,13 @@ public class Game_Painting {
         }
     }
 
+    /**
+     * Renders the main, bonus, and penalty items on the screen using the given graphics object.
+     * @param g the Graphics object used for drawing the items
+     * @param mainItems the list of main collectible items to be painted
+     * @param bonusItems the list of bonus collectible items to be painted
+     * @param penaltyItems the list of penalty collectible items to be painted
+     */
     private void Paint_Items(Graphics g, List<Item_Main> mainItems,
                            List<Item_Bonus> bonusItems, List<Item_Penalty> penaltyItems) {
         for (Item_Main item : mainItems) {
@@ -208,6 +260,12 @@ public class Game_Painting {
         }
     }
 
+    /**
+     * Paints the player character on the screen.
+     * @param g the Graphics object used for drawing the player character
+     * @param player the Player object representing the player character
+     * @param playerSize the size of the player character's hitbox
+     */
     private void Paint_Player(Graphics g, Player player, int playerSize) {
         if (playerFrames != null && playerFrames.length > 0) {
             g.drawImage(playerFrames[player.getCurrentFrame()],
@@ -218,6 +276,15 @@ public class Game_Painting {
         }
     }
 
+    /**
+     * Draws overlay messages on the game screen depending on the current game state.
+     * Displays appropriate messages and instructions when the game is over, won, or paused.
+     *
+     * @param g the Graphics object used to render the overlay
+     * @param gameOver indicates whether the game is over and displays the "GAME OVER" message
+     * @param gameWon indicates whether the game is won and displays the "YOU WIN!" message
+     * @param gamePaused indicates whether the game is paused and displays the "PAUSED" message
+     */
     private void Paint_Overlay(Graphics g, boolean gameOver, boolean gameWon, boolean gamePaused) {
         Graphics2D g2d = (Graphics2D) g;
 
@@ -312,6 +379,13 @@ public class Game_Painting {
         }
     }
 
+    /**
+     * Displays a notification on the screen instructing the player to collect
+     * all required main items and proceed to the exit if not all main items that have been collected
+     *
+     * @param g the Graphics object used for rendering the notification
+     * @param mainItems the list of main collectible items in the game
+     */
     private void Paint_Notification(Graphics g, List<Item_Main> mainItems) {
         if (!Item_Main.areAllCollected(mainItems)) {
             g.setColor(Color.WHITE);
@@ -323,6 +397,14 @@ public class Game_Painting {
         }
     }
 
+    /**
+     * Paints the high scores screen on the game window. It displays the high scores in a formatted way, including the labels for the top positions and the respective scores.
+     * Also shows a prompt to return to the main menu.
+     *
+     * @param g the Graphics object used for rendering the high scores screen
+     * @param showHighscores a boolean indicating whether the high scores screen should be displayed
+     * @param Highscores the list of high scores to be displayed, where each element represents a score to be shown
+     */
     private void Paint_Scores(Graphics g, boolean showHighscores, List<Integer> Highscores) {
         if (showHighscores) {
             List <String> Highscores_Label = new ArrayList<>();
@@ -362,6 +444,16 @@ public class Game_Painting {
             g.drawString("Press R to Return to the Main Menu",50, 750);
         }
     }
+
+    /**
+     * Draws a statistical display box at the specified location with a label and value.
+     *
+     * @param g the Graphics object used for rendering the stat box
+     * @param x the x-coordinate of the top-left corner of the stat box
+     * @param y the y-coordinate of the top-left corner of the stat box
+     * @param label the label text to display inside the stat box
+     * @param value the value text to display inside the stat box
+     */
     private void drawStatBox(Graphics g, int x, int y, String label, String value) {
         int w = 140;
         int h = 40;

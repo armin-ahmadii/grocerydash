@@ -8,6 +8,9 @@ import java.awt.image.BufferedImage;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Unit tests for the Map_Tile class.
+ */
 public class Map_TileTest {
 
     private static final int TILE_SIZE = 30;
@@ -29,6 +32,9 @@ public class Map_TileTest {
         return false;
     }
 
+    /**
+     * Sets up the test environment before testing.
+     */
     @BeforeEach
     void setUp() {
         image = blankImage();
@@ -37,6 +43,10 @@ public class Map_TileTest {
 
 
     // 1. Functional Tests
+
+    /**
+     * Tests the creation of different tile types.
+     */
     @Test
     void wallTileCreationTest(){
         Map_Tile tile = new Map_Tile('w');
@@ -45,6 +55,10 @@ public class Map_TileTest {
         tile.draw(graphics,0,0);
         assertTrue(regionHasPixels(image));
     }
+
+    /**
+     * Tests the creation of a floor tile and verifies its properties and behavior.
+     */
     @Test
     void floorTileCreationTest(){
         Map_Tile tile = new Map_Tile('f');
@@ -54,6 +68,10 @@ public class Map_TileTest {
         tile.draw(image.getGraphics(),0,0);
         assertTrue(regionHasPixels(image));
     }
+
+    /**
+     * Tests the creation of a shelf tile and verifies its properties and behavior.
+     */
     @Test
     void shelfTileCreationTest(){
         Map_Tile tile = new Map_Tile('s');
@@ -63,6 +81,10 @@ public class Map_TileTest {
         tile.draw(image.getGraphics(),0,0);
         assertTrue(regionHasPixels(image));
     }
+
+    /**
+     * Tests the creation of a tech tile and verifies its properties and behavior.
+     */
     @Test
     void techTileCreationTest(){
         Map_Tile tile = new Map_Tile('t');
@@ -72,6 +94,10 @@ public class Map_TileTest {
         tile.draw(image.getGraphics(),0,0);
         assertTrue(regionHasPixels(image));
     }
+
+    /**
+     * Tests the creation of a meat tile and verifies its properties and behavior.
+     */
     @Test
     void meatTileCreationTest(){
         Map_Tile tile = new Map_Tile('m');
@@ -81,6 +107,10 @@ public class Map_TileTest {
         tile.draw(image.getGraphics(),0,0);
         assertTrue(regionHasPixels(image));
     }
+
+    /**
+     * Tests the creation of a produce tile and verifies its properties and behavior.
+     */
     @Test
     void produceTileCreationTest(){
         Map_Tile tile = new Map_Tile('p');
@@ -90,6 +120,10 @@ public class Map_TileTest {
         tile.draw(image.getGraphics(),0,0);
         assertTrue(regionHasPixels(image));
     }
+
+    /**
+     * Tests the creation of a blocked tile and verifies its properties and behavior.
+     */
     @Test
     void blockedTileCreationTest(){
         Map_Tile tile = new Map_Tile('b');
@@ -99,6 +133,10 @@ public class Map_TileTest {
         tile.draw(image.getGraphics(),0,0);
         assertTrue(regionHasPixels(image));
     }
+
+    /**
+     * Tests the creation of an unknown tile and verifies its properties and behavior.
+     */
     @Test
     void unknownTileCreationTest(){
         Map_Tile tile = new Map_Tile('u');
@@ -107,6 +145,9 @@ public class Map_TileTest {
 
     }
 
+    /**
+     * Cleans up the test environment after testing.
+     */
     @AfterEach
     void tearDown() {
         graphics.dispose();

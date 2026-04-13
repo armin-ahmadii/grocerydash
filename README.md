@@ -12,7 +12,8 @@ You've got a grocery list, an empty stomach, and zero patience for checkout line
 ---
 
 ## Video Demo
-[Watch the gameplay demo here](https://youtu.be/-OzsujffJ4E)
+[![Grocery Dash Gameplay](https://img.youtube.com/vi/-OzsujffJ4E/maxresdefault.jpg)](https://youtu.be/-OzsujffJ4E)
+
 ----
 
 ## Gameplay

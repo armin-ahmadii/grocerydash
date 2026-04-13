@@ -1,0 +1,284 @@
+@startuml
+title __Class UML Diagram__
+
+top to bottom direction
+skinparam linetype ortho
+skinparam packageStyle rectangle
+
+package group18 {
+
+  '================ CORE =================
+  class Game {
+      + score : int
+      - highScore : int
+      - stopwatch : int
+      + start()
+      + endWin()
+      + endLoss()
+      + getScore()
+      + getHighScore()
+  }
+
+  class GamePanel {
+      - score : int
+      - gameOver : boolean
+      - gamePaused : boolean
+      - gameStarted : boolean
+      - gameWon : boolean
+      + GamePanel()
+      + paintComponent()
+      + update()
+  }
+
+  class Game_Painting {
+      + Paint()
+  }
+
+  abstract class Game_Entity {
+      - position_x : int
+      - position_y : int
+      + getX()
+      + getY()
+      + setX()
+      + setY()
+  }
+
+  '================ PLAYER =================
+  class Player {
+      - alive : boolean
+      - currentFrame : int
+      + update()
+      + isAlive()
+  }
+
+  class PlayerMovementHelper {
+      {static} + getMovementDelta()
+      {static} + getFrame()
+  }
+
+  '================ ITEMS =================
+  abstract class Item {
+      + value : int
+      + collected : boolean
+      + collectIfTouched()
+  }
+
+  together {
+    class Item_Bonus
+    class Item_Main
+    class Item_Penalty
+  }
+
+
+  enum Item_Class {
+    Bonus
+    Main
+    Penalty
+  }
+
+  '================ SPAWN =================
+  class SpawnHelper {
+      {static} + randomMapTile()
+      {static} + occupiedPoints()
+  }
+
+  class Spawn_Bonus {
+      + spawnBonus()
+  }
+
+  class Spawn_Main {
+      + spawnMain()
+  }
+
+  class Spawn_Penalty {
+      + spawnPenalty()
+  }
+
+  '================ SYSTEM =================
+  class Score_Tracker {
+      {static} + loadScore()
+      {static} + saveScore()
+  }
+
+  class SpriteLoader {
+      {static} + loadCharacterFrames()
+      {static} + loadSecurityFrames()
+  }
+
+  class GameRulesHelper {
+      {static} + hasWon()
+      {static} + isPlayerAtExit()
+  }
+
+  class GameStateResetHelper {
+      {static} + createResetState()
+  }
+
+  class ResetStateData {
+      + score : int
+      + gameOver : boolean
+      + playerX : int
+      + playerY : int
+  }
+
+  class Main {
+      {static} + main()
+  }
+
+    package enemy {
+
+      class Enemy {
+          + Enemy()
+          + getCurrentAction()
+      }
+
+      enum Enemy_Action {
+        Chase
+        Idle
+        Search
+      }
+
+      enum Enemy_Class {
+        Lethal
+        NonLethal
+      }
+
+      class SecurityGuard {
+          - detectionRange : int
+          - enemySize : int
+          - moveDelay : int
+          - moveSpeed : double
+          + SecurityGuard()
+          + catchesPlayer()
+          + chasePlayer()
+          + collidesWithPlayer()
+          + createChaseState()
+          + getEnemySize()
+          + moveTowardPlayer()
+          + overlapsPlayer()
+          + resetChaseState()
+          + update()
+          - canMoveTo()
+      }
+
+      class FrameSet {
+          - down : int
+          - left : int
+          - right : int
+          - up : int
+          + FrameSet()
+          + getDown()
+          + getLeft()
+          + getRight()
+          + getUp()
+      }
+
+    }
+
+     namespace ai {
+          class group18.ai.Pathfinder {
+              {static} + getNextStep()
+          }
+        }
+
+     namespace mapCreation {
+       class group18.mapCreation.Map_Builder {
+           + TILE_SIZE : int
+           - cols : int
+           - rows : int
+           - tile_Map : Map_Tile[][]
+           + Map_Builder()
+           + createTileMap()
+           + draw()
+           - loadMapFromJson()
+       }
+     }
+
+     namespace mapCreation {
+       class group18.mapCreation.Map_Tile {
+           + TILE_SIZE : int
+           + draw()
+           + getTileType()
+           + isSolid()
+           ~ Map_Tile()
+       }
+     }
+
+     namespace mapCreation {
+       enum Tile_Type {
+         Blocked
+         Exit
+         Floor
+         Meat
+         Produce
+         Shelf
+         Tech
+         Wall
+         solid
+       }
+     }
+}
+
+'================ RELATIONSHIPS =================
+
+GamePanel o-right- Game
+GamePanel o-- Player
+GamePanel o-- Game_Painting
+GamePanel o-- Spawn_Bonus
+GamePanel o-- Spawn_Main
+GamePanel o-- Spawn_Penalty
+GamePanel o-- group18.enemy.SecurityGuard
+GamePanel o-- group18.enemy.SecurityGuard.ChaseState
+GamePanel o-- group18.mapCreation.Map_Builder
+
+Game_Painting o-- group18.mapCreation.Map_Builder
+
+Player -up-|> Game_Entity
+Item -up-|> Game_Entity
+
+Item_Bonus -up-|> Item
+Item_Main -up-|> Item
+Item_Penalty -up-|> Item
+
+Item_Bonus --|> Spawn_Bonus
+Item_Main --|> Spawn_Main
+Item_Penalty --|> Spawn_Penalty
+
+Item o-up- Item_Class
+
+Game o-- Main
+
+SpriteLoader --o GamePanel
+GameRulesHelper --o GamePanel
+Score_Tracker --o GamePanel
+
+Spawn_Bonus o-up- Game
+Spawn_Main o-up- Game
+Spawn_Penalty o-up- Game
+
+Spawn_Bonus o-- group18.mapCreation.Map_Builder
+Spawn_Main o-- group18.mapCreation.Map_Builder
+Spawn_Penalty o-- group18.mapCreation.Map_Builder
+
+SpawnHelper -- Spawn_Main
+SpawnHelper -- Spawn_Bonus
+SpawnHelper -- Spawn_Penalty
+
+GameStateResetHelper *-- ResetStateData
+
+PlayerMovementHelper *-- Player
+
+group18.mapCreation.Map_Tile o-right- group18.mapCreation.Tile_Type
+group18.mapCreation.Map_Builder o-right- group18.mapCreation.Map_Tile
+
+Enemy -up-|> group18.Game_Entity
+Enemy o-- Enemy_Action
+Enemy o-right- Enemy_Class
+
+SecurityGuard -up-|> Enemy
+SecurityGuard *-- ChaseState
+SecurityGuard *-- FrameSet
+
+SecurityGuard o-- group18.ai.Pathfinder
+
+@enduml

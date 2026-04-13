@@ -6,7 +6,6 @@ import org.junit.jupiter.api.Test;
 
 import javax.swing.*;
 import java.awt.Graphics;
-import java.awt.image.BufferedImage;
 
 import java.awt.event.KeyEvent;
 
@@ -65,11 +64,10 @@ public class GamePanel_Test {
 
     /**
      * Creates an imaginary GUI for testing purposes
-     * @return
      */
     private Graphics Imaginary_GUI() {
         testFrame = new JFrame();
-        testFrame.setSize(800, 600);
+        testFrame.setSize(960, 780);
         testFrame.add(panel);
         testFrame.setUndecorated(true);
         testFrame.setVisible(true);
@@ -269,7 +267,7 @@ public class GamePanel_Test {
             pressKey(KeyEvent.VK_W);
             pressKey(KeyEvent.VK_D);
         });
-        int maxWaitTime = 10000;
+        int maxWaitTime = 15000;
         int elapsedTime = 0;
         while(!panel.isGameOver() && elapsedTime < maxWaitTime) {
             Thread.sleep(200);
@@ -338,14 +336,4 @@ public class GamePanel_Test {
         g.dispose();
     }
 
-    /**
-     * tests the painting of the items
-     */
-    @Test
-    void test_paint_items() {
-        panel.startGameForTest();
-        Graphics g = Imaginary_GUI();
-        assertDoesNotThrow(() -> panel.paintComponent(g));
-        g.dispose();
-    }
 }

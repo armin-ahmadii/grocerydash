@@ -11,9 +11,8 @@ You've got a grocery list, an empty stomach, and zero patience for checkout line
 
 ---
 
-## Demo
-
-![Demo Gameplay Gif](https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExb2RrNm5uanVuOGJkZmY1dWhyZXltczRqdzVoYW1yaGg1ajQ5ejFrcCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/7uDOO4h5N1CijVfLc0/giphy.gif)
+## Video Demo
+[![Grocery Dash Gameplay](https://img.youtube.com/vi/-OzsujffJ4E/maxresdefault.jpg)](https://youtu.be/-OzsujffJ4E)
 
 ----
 
@@ -60,6 +59,12 @@ mvn exec:java -Dexec.mainClass="group18.Main"
 mvn package
 java -jar target/grocerygame-1.0-SNAPSHOT.jar
 ```
+
+**Generate Javadocs:**
+```bash
+mvn javadoc:javadoc
+```
+Open the generated docs at `target/reports/apidocs/index.html`
 
 ---
 

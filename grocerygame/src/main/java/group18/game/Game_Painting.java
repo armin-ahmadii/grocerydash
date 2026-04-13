@@ -108,8 +108,8 @@ public class Game_Painting {
      * @param g graphics object used for drawing
      */
     private void Paint_Start(Graphics g) {
-        int panelWidth = g.getClipBounds().width;
-        int panelHeight = g.getClipBounds().height;
+        int panelWidth = g.getClipBounds() != null ? g.getClipBounds().width : 990;
+        int panelHeight = g.getClipBounds() != null ? g.getClipBounds().height : 780;
 
         if (startMenuImage != null) {
             g.drawImage(startMenuImage, 0, 0, panelWidth, panelHeight, null);
@@ -160,7 +160,7 @@ public class Game_Painting {
      * @param g graphics object used for drawing
      */
     private void Paint_HUD(Graphics g) {
-        int width = g.getClipBounds().width;
+        int width = g.getClipBounds() != null ? g.getClipBounds().width : 810;
 
         g.setColor(new Color(25, 25, 25));
         g.fillRect(0, 0, width, 60);
@@ -189,7 +189,7 @@ public class Game_Painting {
      * @param elapsedSeconds elapsed time in seconds
      */
     private void Start_Stats(Graphics g, int score, long elapsedSeconds) {
-        int width = g.getClipBounds().width;
+        int width = g.getClipBounds() != null ? g.getClipBounds().width : 990;
         drawStatBox(g, 20, 10, "SCORE", String.valueOf(score));
         drawStatBox(g, width - 160, 10, "TIME", elapsedSeconds + "s");
     }
@@ -415,7 +415,9 @@ public class Game_Painting {
             Highscores_Label.add("5th");
 
             g.setColor(Color.WHITE);
-            g.fillRect(0, 0, g.getClipBounds().width, g.getClipBounds().height);
+            int scoresWidth = g.getClipBounds() != null ? g.getClipBounds().width : 990;
+            int scoresHeight = g.getClipBounds() != null ? g.getClipBounds().height : 780;
+            g.fillRect(0, 0, scoresWidth, scoresHeight);
 
             g.setColor(Color.LIGHT_GRAY);
             g.drawRoundRect(30,20,930,50,5,5);
